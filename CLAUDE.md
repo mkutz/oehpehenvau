@@ -32,6 +32,10 @@ Behavior is specified with OpenSpec before it is implemented:
 # Format code
 ./gradlew spotlessApply
 
+# Core tests on the JVM / on the iOS simulator (needs Xcode)
+./gradlew :modules:core:jvmTest
+./gradlew :modules:core:iosSimulatorArm64Test
+
 # iOS project (needs Xcode and XcodeGen)
 xcodegen --spec apps/ios/project.yml
 xcodebuild test -project apps/ios/Oehpehenvau.xcodeproj -scheme Oehpehenvau -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
@@ -44,7 +48,8 @@ npx @fission-ai/openspec validate --all
 
 ## Module Structure
 
-- **apps/ios** - iOS app, SwiftUI, iOS 17+, project generated with XcodeGen. `App` is the app, `Widgets` the widget extension with the Live Activity, `Shared` code used by both, `Tests` the unit tests (Swift Testing).
+- **modules/core** - Kotlin Multiplatform (JVM + iOS) core: everything the apps share. No platform APIs.
+- **apps/ios** - iOS app, SwiftUI, iOS 17+, project generated with XcodeGen. Links the core as the static framework `OehpehenvauCore`, built by the pre-build script `build-core.sh`. `App` is the app, `Widgets` the widget extension with the Live Activity, `Shared` code used by both, `Tests` the unit tests (Swift Testing).
 - **tools/scenario-check** - JVM tool checking that every spec scenario has a test or a stated check (`spec-checks`).
 
 

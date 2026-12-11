@@ -28,6 +28,7 @@ Timetable and live data are planned to come from [Transitous](https://transitous
 | Path | What |
 |---|---|
 | [`openspec/`](openspec) | Specs (`specs/`, the current truth) and proposed changes (`changes/`) |
+| [`modules/core`](modules/core) | Kotlin Multiplatform core, shared by the apps |
 | [`apps/ios`](apps/ios) | iOS app (SwiftUI), project generated with XcodeGen from [`project.yml`](apps/ios/project.yml) |
 | [`apps/ios/App`](apps/ios/App) | The app itself |
 | [`apps/ios/Widgets`](apps/ios/Widgets) | Widget extension with the Live Activity |
@@ -43,7 +44,7 @@ Requires JDK 21+:
 ./gradlew check
 ```
 
-For the iOS app, requires Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen):
+For the iOS app, requires Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen). Xcode builds the Kotlin core with Gradle and looks for a JDK in `JAVA_HOME`, the macOS JDK registry, SDKMAN and Android Studio, see [`apps/ios/build-core.sh`](apps/ios/build-core.sh):
 
 ```bash
 xcodegen --spec apps/ios/project.yml && open apps/ios/Oehpehenvau.xcodeproj

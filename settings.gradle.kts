@@ -17,4 +17,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "oehpehenvau"
 
+include("modules:core")
+
 include("tools:scenario-check")

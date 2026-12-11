@@ -32,4 +32,5 @@ Pure maintenance (dependency updates, refactorings, build changes) needs no prop
 
 - `./gradlew check` must pass, including formatting. Fix formatting with `./gradlew spotlessApply`.
 - Kotlin is formatted with ktfmt (Google style).
+- Logic that the apps share belongs in `modules/core` and must not use platform APIs.
 - Do not abbreviate names.
