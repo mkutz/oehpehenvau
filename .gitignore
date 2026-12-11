@@ -6,12 +6,15 @@ local.properties
 
 # IDEs
 .idea/*
+# The project icon IntelliJ shows, written by design/icon/generate.py
+!.idea/icon.svg
 *.iml
 .vscode/
 .DS_Store
 
 # Xcode (the project is generated from apps/ios/project.yml by XcodeGen)
 apps/ios/*.xcodeproj/
+apps/ios/App/Info.plist
 apps/ios/Widgets/Info.plist
 # The personal development team for device builds, see apps/ios/Signing.xcconfig
 apps/ios/Signing.local.xcconfig
