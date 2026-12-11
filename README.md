@@ -7,7 +7,7 @@ Pick a connection, start navigating, and when the plan obviously fails – stop 
 - **Plan B when it counts:** in navigation mode the app compares your position with the plan and offers alternatives as soon as it fails, also in the Live Activity and the Dynamic Island.
 - **No clutter:** native iOS, German interface, one orange accent for the moments that matter.
 
-> Work in progress: nothing works yet beyond the project skeleton.
+> Work in progress: nothing works yet beyond the project skeleton. See [`openspec/changes`](openspec/changes) for what is being built next.
 
 
 ## What the app will do
@@ -27,15 +27,23 @@ Timetable and live data are planned to come from [Transitous](https://transitous
 
 | Path | What |
 |---|---|
+| [`openspec/`](openspec) | Specs (`specs/`, the current truth) and proposed changes (`changes/`) |
 | [`apps/ios`](apps/ios) | iOS app (SwiftUI), project generated with XcodeGen from [`project.yml`](apps/ios/project.yml) |
 | [`apps/ios/App`](apps/ios/App) | The app itself |
 | [`apps/ios/Widgets`](apps/ios/Widgets) | Widget extension with the Live Activity |
 | [`apps/ios/Shared`](apps/ios/Shared) | Code used by the app and the widget extension |
 | [`apps/ios/Tests`](apps/ios/Tests) | Unit tests (Swift Testing) |
+| [`tools/scenario-check`](tools/scenario-check) | Checks that every spec scenario has a test |
 
 ## Building
 
-Requires Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen):
+Requires JDK 21+:
+
+```bash
+./gradlew check
+```
+
+For the iOS app, requires Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen):
 
 ```bash
 xcodegen --spec apps/ios/project.yml && open apps/ios/Oehpehenvau.xcodeproj
@@ -52,6 +60,11 @@ To run it on an iPhone, put your development team into `apps/ios/Signing.local.x
 ```
 DEVELOPMENT_TEAM = ABCDE12345
 ```
+
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 
 ## License

@@ -1,0 +1,49 @@
+schema: spec-driven
+
+context: |
+  Öhpehenvau ("ÖPNV mit Plan B") is a public transport app for Germany: the rider picks a
+  connection (Plan A) and navigates it; when Plan A obviously fails, the app notices from
+  position and live data and offers the ways to still get there from where the rider is now.
+  iOS comes first (iPhone, Live Activity, later Apple Watch); an Android app may follow.
+  Shared logic belongs in the Kotlin Multiplatform core and must stay free of platform APIs.
+  Timetable and live data come from open sources (Transitous/MOTIS, GTFS, GTFS-RT, OSM);
+  reverse-engineered operator APIs and GPL code are off limits. Ticketing is out of scope.
+  The interface is German. A requirement applies to every platform unless it says otherwise.
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+rules:
+  proposal:
+    - Always state what is out of scope
+  tasks:
+    - "Include the tests that cover each spec scenario, named after the scenario or marked `// Scenario: <name>`; scenarios only checkable on the devices or by a workflow run go into openspec/checked-by-hand.md with how they are checked"
+    - End with running `./gradlew checkScenarios -Pchange=<change-name>`
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
