@@ -20,7 +20,12 @@ Pick a connection, start navigating, and when the plan obviously fails – stop 
 - Navigate a connection, with the next step in large type, on the lock screen and in the Dynamic Island
 - Notice when the plan fails and show the alternatives from where you are now
 
-Timetable and live data are planned to come from [Transitous](https://transitous.org) (MOTIS, with GTFS and GTFS-RT feeds).
+Timetable and live data come from [Transitous](https://transitous.org) (MOTIS, with GTFS and GTFS-RT feeds).
+Its [usage policy](https://transitous.org/api/) asks for more than the client already does (identifying itself with a `User-Agent`):
+
+- a visible link to [transitous.org/sources](https://transitous.org/sources/), with the first screen that shows data;
+- coordination in the [Transitous Matrix channel](https://matrix.to/#/%23transitous:matrix.spline.de) before a release, as Plan B may make more than 720 journey searches a day;
+- no commercial use.
 
 
 ## Repository layout

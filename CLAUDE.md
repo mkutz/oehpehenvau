@@ -49,6 +49,7 @@ npx @fission-ai/openspec validate --all
 ## Module Structure
 
 - **modules/core** - Kotlin Multiplatform (JVM + iOS) core: everything the apps share. No platform APIs.
+  `de.oehpehenvau.core.transit` is the client of Transitous (MOTIS 2 API, `TransitousClient`): place search, nearby stops, journeys, refresh. Its tests run against recorded answers (`*Recordings.kt`, cut down with numbers kept as MOTIS writes them) through a `MockEngine` (`FakeTransitous`); they never use the network.
 - **apps/ios** - iOS app, SwiftUI, iOS 17+, project generated with XcodeGen. Links the core as the static framework `OehpehenvauCore`, built by the pre-build script `build-core.sh`. `App` is the app, `Widgets` the widget extension with the Live Activity, `Shared` code used by both, `Tests` the unit tests (Swift Testing).
 - **tools/scenario-check** - JVM tool checking that every spec scenario has a test or a stated check (`spec-checks`).
 
